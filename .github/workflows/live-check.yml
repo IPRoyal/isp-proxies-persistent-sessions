@@ -1,0 +1,27 @@
+name: live check
+
+# Run by hand from the Actions tab. Needs the repository or organization secret
+# IPROYAL_ISP_PROXIES: the Formatted Proxy List of an ISP order, with credentials,
+# comma-separated (the first three proxies are used). Add IPROYAL_USERNAME and
+# IPROYAL_PASSWORD (residential) to also run the sticky-session comparison.
+on:
+  workflow_dispatch:
+
+jobs:
+  live:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Install dependencies
+        run: |
+          pip install -r requirements.txt
+          python -m playwright install --with-deps chromium
+      - name: Check ISP proxies, persistent sessions and browser profiles
+        env:
+          IPROYAL_ISP_PROXIES: ${{ secrets.IPROYAL_ISP_PROXIES }}
+          IPROYAL_USERNAME: ${{ secrets.IPROYAL_USERNAME }}
+          IPROYAL_PASSWORD: ${{ secrets.IPROYAL_PASSWORD }}
+        run: python scripts/live_check.py --browser

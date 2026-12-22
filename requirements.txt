@@ -1,0 +1,4 @@
+requests>=2.31
+python-dotenv>=1.0
+# Pinned so `playwright install chromium` fetches the browser build this version expects.
+playwright==1.66.0

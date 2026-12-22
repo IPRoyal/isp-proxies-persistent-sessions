@@ -1,0 +1,9 @@
+# Hand-built: one proxy in each accepted format. Documentation addresses (RFC 5737).
+203.0.113.10:12323:user10:pass10
+user11:pass11:203.0.113.11:12323
+user12:pass12@203.0.113.12:12323
+http://user13:pass13@203.0.113.13:12323
+
+203.0.113.14:12323
+socks5://user15:pass15@203.0.113.15:12324
+203.0.113.16:12323:user16:pa:ss16

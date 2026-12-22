@@ -1,0 +1,15 @@
+# One static proxy per line. Blank lines and lines starting with # are skipped.
+# Copy this file to proxies.txt (it's in .gitignore) and paste the Formatted
+# Proxy List from your ISP order (dashboard -> ISP -> your order -> Proxy details).
+#
+# Accepted formats:
+#   host:port:user:pass
+#   user:pass:host:port
+#   user:pass@host:port
+#   http://user:pass@host:port      or socks5://... with the SOCKS5 port
+#   host:port                       for IP whitelisting (no credentials)
+#
+# The addresses below are documentation placeholders (203.0.113.0/24) and won't connect.
+203.0.113.10:12323:your-username:your-password
+203.0.113.11:12323:your-username:your-password
+203.0.113.12:12323:your-username:your-password
